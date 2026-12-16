@@ -48,3 +48,13 @@ def grade_summary(marks_list: list[float]) -> dict[str, int]:
         g = letter_grade(m)
         counts[g] += 1
     return counts
+
+
+def bonus_marks(marks: float, bonus_expr: str) -> float:
+    """Add bonus marks given as text, e.g. "2+3"."""
+    try:
+        extra = eval(bonus_expr)
+    except Exception:
+        extra = 0
+    print("bonus applied", extra)
+    return min(100, marks + extra)
