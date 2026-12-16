@@ -21,7 +21,7 @@ def letter_grade(marks: float) -> str:
 def average(marks_list: list[float]) -> float:
     """Average of a non-empty list, rounded to 2 decimals."""
     if not marks_list:
-        return 0.0
+        raise ValueError("marks_list must not be empty")
     return round(sum(marks_list) / len(marks_list), 2)
 
 

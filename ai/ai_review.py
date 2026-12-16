@@ -20,6 +20,7 @@ SYSTEM = ("You are a senior Python reviewer. Review ONLY the added lines (+) of 
 # Offline rules: simple checks used when no AI token is available
 RULES = [
     (r"\beval\(|\bexec\(", "HIGH", "eval/exec on data can run any code"),
+    (r"shell\s*=\s*True", "HIGH", "subprocess with shell=True risks command injection"),
     (r"(password|secret|api_key)\s*=\s*['\"]", "HIGH", "hard-coded secret"),
     (r"except\s*:", "MEDIUM", "bare except hides real errors"),
     (r"==\s*None", "LOW", "use 'is None'"),
