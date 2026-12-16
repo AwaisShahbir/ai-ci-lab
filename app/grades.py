@@ -1,6 +1,6 @@
 """Student grade utilities used in Lab 9."""
 
-GRADE_POINTS = {"A": 4.0, "B": 3.0, "C": 1.0, "D": 1.0, "F": 0.0}
+GRADE_POINTS = {"A": 4.0, "B": 3.0, "C": 2.0, "D": 1.0, "F": 0.0}
 
 
 def letter_grade(marks: float) -> str:
@@ -31,7 +31,7 @@ def gpa(courses: list[tuple[float, int]]) -> float:
     if total_credits == 0:
         raise ValueError("total credit hours must be > 0")
     points = sum(GRADE_POINTS[letter_grade(m)] * ch for m, ch in courses)
-    return round(points / total_credits, 2)
+    return round(points // total_credits, 2)
 
 
 def is_pass(marks: float) -> bool:
