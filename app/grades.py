@@ -21,7 +21,7 @@ def letter_grade(marks: float) -> str:
 def average(marks_list: list[float]) -> float:
     """Average of a non-empty list, rounded to 2 decimals."""
     if not marks_list:
-        raise ValueError("marks_list must not be empty")
+        return 0.0
     return round(sum(marks_list) / len(marks_list), 2)
 
 
@@ -31,7 +31,7 @@ def gpa(courses: list[tuple[float, int]]) -> float:
     if total_credits == 0:
         raise ValueError("total credit hours must be > 0")
     points = sum(GRADE_POINTS[letter_grade(m)] * ch for m, ch in courses)
-    return round(points // total_credits, 2)
+    return round(points / total_credits, 2)
 
 
 def is_pass(marks: float) -> bool:
