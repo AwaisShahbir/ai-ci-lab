@@ -1,6 +1,6 @@
 import pytest
 
-from app.grades import average, gpa, is_pass, letter_grade
+from app.grades import average, gpa, grade_summary, is_pass, letter_grade
 
 
 @pytest.mark.parametrize("marks, expected", [
@@ -50,3 +50,12 @@ def test_is_pass_boundaries(marks, expected):
 def test_is_pass_rejects_out_of_range(bad):
     with pytest.raises(ValueError):
         is_pass(bad)
+
+
+def test_grade_summary():
+    result = grade_summary([95, 85, 72, 65, 55, 40])
+    assert result == {"A": 2, "B": 1, "C": 1, "D": 1, "F": 1}
+
+
+def test_grade_summary_empty():
+    assert grade_summary([]) == {"A": 0, "B": 0, "C": 0, "D": 0, "F": 0}
