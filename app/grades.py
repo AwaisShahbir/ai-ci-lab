@@ -39,3 +39,12 @@ def is_pass(marks: float) -> bool:
     if not 0 <= marks <= 100:
         raise ValueError("marks must be between 0 and 100")
     return marks >= 50
+
+
+def grade_summary(marks_list: list[float]) -> dict[str, int]:
+    """Count how many marks fall into each letter grade."""
+    counts = {g: 0 for g in GRADE_POINTS}
+    for m in marks_list:
+        g = letter_grade(m)
+        counts[g] += 1
+    return counts

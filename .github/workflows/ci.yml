@@ -34,7 +34,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p reports
-          pytest --junitxml=reports/junit.xml --cov=app --cov-report=term \
+          pytest --junitxml=reports/junit.xml --cov=app --cov-fail-under=90 --cov-report=term \
             2>&1 | tee reports/pytest.log
 
       - name: AI explains the failure
